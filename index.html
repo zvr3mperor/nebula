@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0d">
+  <meta name="description" content="A minimal, customizable personal start page.">
+  <title>Orbit — New Tab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wallpaper" id="wallpaper"><video id="wallpaperVideo" muted loop playsinline preload="none"></video></div>
+  <div class="shade"></div>
+
+  <button class="corner-button notes-button" id="notesOpen" aria-label="Open quick notes" title="Quick notes">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.75A1.75 1.75 0 0 1 6.75 3h10.5A1.75 1.75 0 0 1 19 4.75v10.5L14.25 20H6.75A1.75 1.75 0 0 1 5 18.25z"/><path d="M14 20v-4.5h5M8.5 8h7M8.5 11.5h7"/></svg>
+  </button>
+
+  <main class="home">
+    <section class="hero" aria-label="Date, time and weather">
+      <div class="clock-line">
+        <time id="clock">09:05</time><span id="ampm" class="ampm">AM</span>
+      </div>
+      <div class="date" id="date">Wednesday, December 23</div>
+      <div class="weather" id="weather">
+        <span class="weather-icon" id="weatherIcon">☁</span>
+        <span class="weather-temp" id="weatherTemp">—°</span>
+        <span class="weather-detail"><span id="weatherCondition">Weather unavailable</span><small id="weatherPlace">Set a location in settings</small></span>
+      </div>
+    </section>
+
+    <form class="search" id="searchForm">
+      <input id="searchInput" type="search" placeholder="Search the web" autocomplete="off" aria-label="Search the web">
+      <button type="submit" aria-label="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+      </button>
+    </form>
+
+    <section class="shortcuts" id="shortcuts" aria-label="Shortcuts"></section>
+    <div class="greeting">
+      <div id="greetingTitle">Good morning</div>
+      <p id="greetingSubtitle">A quiet place to start your day.</p>
+    </div>
+  </main>
+
+  <button class="settings-fab" id="settingsOpen" aria-label="Open settings" title="Settings">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="m19.4 13.5 1.1.9-1.6 2.8-1.4-.5a7.8 7.8 0 0 1-1.6.9l-.2 1.5h-3.3l-.2-1.5a7.8 7.8 0 0 1-1.6-.9l-1.4.5-1.6-2.8 1.1-.9a7 7 0 0 1 0-1.9l-1.1-.9 1.6-2.8 1.4.5a7.8 7.8 0 0 1 1.6-.9l.2-1.5h3.3l.2 1.5a7.8 7.8 0 0 1 1.6.9l1.4-.5 1.6 2.8-1.1.9a7 7 0 0 1 0 1.9Z"/></svg>
+  </button>
+
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="panel settings-panel" id="settingsPanel" aria-label="Settings" aria-hidden="true">
+    <div class="panel-head"><div><span class="eyebrow">PERSONALIZE</span><h2>Settings</h2></div><button class="icon-button close-panel" aria-label="Close settings">×</button></div>
+    <div class="panel-content">
+      <section class="setting-section">
+        <h3>Appearance</h3>
+        <label class="upload-button">＋ Add images or videos<input id="wallpaperUpload" type="file" accept="image/*,video/mp4,video/webm,video/quicktime" multiple hidden></label>
+        <div class="wallpaper-tools"><span id="wallpaperCount">No custom wallpapers</span><button class="text-button" id="clearWallpapers">Clear all</button></div>
+        <label class="field-label" for="rotation">Change wallpaper</label>
+        <select id="rotation"><option value="0">Never</option><option value="15">Every 15 minutes</option><option value="60">Every hour</option><option value="360">Every 6 hours</option><option value="1440">Every day</option></select>
+        <label class="field-label" for="font">Font</label>
+        <select id="font"><option value="system">System / clean</option><option value="serif">Elegant serif</option><option value="rounded">Rounded</option><option value="mono">Monospace</option></select>
+        <label class="field-label" for="overlay">Wallpaper darkness <output id="overlayValue">42%</output></label>
+        <input id="overlay" type="range" min="0" max="80" value="42">
+        <label class="field-label" for="clockFormat">Clock format</label>
+        <select id="clockFormat"><option value="24">24-hour</option><option value="12">12-hour</option></select>
+      </section>
+      <section class="setting-section">
+        <h3>Search & weather</h3>
+        <label class="field-label" for="engine">Search engine</label>
+        <select id="engine"><option value="https://duckduckgo.com/?q=">DuckDuckGo</option><option value="https://www.google.com/search?q=">Google</option><option value="https://www.bing.com/search?q=">Bing</option><option value="https://search.brave.com/search?q=">Brave</option></select>
+        <label class="field-label" for="city">Weather city</label>
+        <div class="inline-field"><input id="city" type="text" placeholder="e.g. Bucharest"><button id="weatherSave" class="small-button">Set</button></div>
+        <p class="hint">Weather uses the free Open-Meteo service. Leave blank to use your device location when supported.</p>
+      </section>
+      <section class="setting-section">
+        <div class="section-title-row"><h3>Shortcuts</h3><span class="hint">8 slots</span></div>
+        <div id="shortcutEditor" class="shortcut-editor"></div>
+      </section>
+      <section class="setting-section">
+        <h3>Personal touch</h3>
+        <label class="field-label" for="displayName">Name / greeting</label>
+        <input id="displayName" type="text" placeholder="Your name">
+        <label class="field-label" for="subtitle">Small subtitle</label>
+        <input id="subtitle" type="text" placeholder="A quiet place to start your day.">
+      </section>
+      <p class="save-note">Your settings are saved on this device.</p>
+    </div>
+  </aside>
+
+  <div class="modal-wrap" id="notesModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-head"><div><span class="eyebrow">QUICK CAPTURE</span><h2>Notes</h2></div><button class="icon-button" id="notesClose" aria-label="Close notes">×</button></div>
+      <textarea id="notesText" placeholder="Write something down…"></textarea>
+      <div class="modal-foot"><span id="notesStatus">Saved automatically</span><button class="small-button" id="notesDone">Done</button></div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
